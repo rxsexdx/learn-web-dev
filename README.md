@@ -26,7 +26,9 @@
 
 ## Прототип
 
-[Макеты и прототип в Figma](https://www.figma.com/design/YnN9Wc9jWR7xOeVOhMSWOv).
+[Открыть интерактивный прототип в режиме Present](https://www.figma.com/proto/YnN9Wc9jWR7xOeVOhMSWOv?node-id=5-2&page-id=0%3A1&starting-point-node-id=5%3A2&scaling=min-zoom&content-scaling=fixed). Доступ: Anyone / can view.
+
+[Редактируемые макеты в Figma](https://www.figma.com/design/YnN9Wc9jWR7xOeVOhMSWOv).
 
 ## Проверки
 
