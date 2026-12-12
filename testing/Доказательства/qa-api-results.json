@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-12",
+  "target": "frontend-4-complete",
+  "commit": "77573f078e57dcb5dd4ab92fcc1e6a2bd09d2b89",
+  "categories": [
+    {
+      "id": 1,
+      "name": "Стрижки и укладки",
+      "servicesCount": 5
+    },
+    {
+      "id": 2,
+      "name": "Маникюр и педикюр",
+      "servicesCount": 5
+    },
+    {
+      "id": 3,
+      "name": "Брови и ресницы",
+      "servicesCount": 4
+    },
+    {
+      "id": 4,
+      "name": "Спа-процедуры",
+      "servicesCount": 4
+    }
+  ],
+  "service": {
+    "id": 1,
+    "title": "Стрижка женская",
+    "desc": "Моделирование формы с учетом типа волос.",
+    "duration": 60,
+    "price": 4500
+  },
+  "cases": [
+    {
+      "id": "TC-14",
+      "name": "Корректный запрос создания записи",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Иван",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "200/201",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-15",
+      "name": "Пустое имя запрещено",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-16",
+      "name": "Латиница в имени запрещена",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Ivan",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-17",
+      "name": "Имя длиной 1 запрещено",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Я",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-18",
+      "name": "Имя длиной 2 допустимо",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Яя",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "200/201",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-19",
+      "name": "Имя длиной 40 допустимо",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "АААААААААААААААААААААААААААААААААААААААА",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "200/201",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-20",
+      "name": "Имя длиной 41 запрещено",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "ААААААААААААААААААААААААААААААААААААААААА",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-21",
+      "name": "Телефон с 10 цифрами запрещён",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Иван",
+        "phone": "+7 (999) 000-00-0",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-22",
+      "name": "Телефон с 12 цифрами запрещён",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Иван",
+        "phone": "+7 (999) 000-00-000",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-23",
+      "name": "Префикс 8 вместо +7 запрещён",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Иван",
+        "phone": "8 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-24",
+      "name": "Повреждённый JSON отклоняется",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": "{",
+      "expected": "400",
+      "actualStatus": 400,
+      "response": {
+        "error": "Некорректные данные"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-25",
+      "name": "Неизвестная категория возвращает 404",
+      "mode": "API",
+      "method": "GET",
+      "url": "/api/categories/999/services",
+      "request": null,
+      "expected": "404",
+      "actualStatus": 404,
+      "response": {
+        "error": "Категория не найдена"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-26",
+      "name": "Неполная дата отклоняется",
+      "mode": "API",
+      "method": "GET",
+      "url": "/api/services/1/slots?day=18&month=0",
+      "request": null,
+      "expected": "400",
+      "actualStatus": 400,
+      "response": {
+        "error": "Нужны параметры day, month, year"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-27",
+      "name": "API отдаёт актуальные слоты января",
+      "mode": "API",
+      "method": "GET",
+      "url": "/api/services/1/slots?day=18&month=0&year=2027",
+      "request": null,
+      "expected": "200; date=18.01.2027, слот12:00 занят",
+      "actualStatus": 200,
+      "response": {
+        "date": {
+          "day": 18,
+          "month": 0,
+          "year": 2027
+        },
+        "slots": [
+          {
+            "time": "10:00",
+            "available": true
+          },
+          {
+            "time": "10:30",
+            "available": true
+          },
+          {
+            "time": "11:00",
+            "available": true
+          },
+          {
+            "time": "11:30",
+            "available": true
+          },
+          {
+            "time": "12:00",
+            "available": false
+          },
+          {
+            "time": "13:00",
+            "available": false
+          },
+          {
+            "time": "14:30",
+            "available": true
+          },
+          {
+            "time": "15:00",
+            "available": true
+          },
+          {
+            "time": "16:00",
+            "available": true
+          },
+          {
+            "time": "17:30",
+            "available": true
+          },
+          {
+            "time": "18:00",
+            "available": true
+          },
+          {
+            "time": "19:30",
+            "available": true
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-28",
+      "name": "Пустые имя и телефон запрещены",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "",
+        "phone": "",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "400/422",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-29",
+      "name": "Корректный телефон из 11 цифр принимается",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Иван",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "200/201",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC-30",
+      "name": "Буквы Ёё в имени принимаются",
+      "mode": "API",
+      "method": "POST",
+      "url": "/api/booking",
+      "request": {
+        "serviceId": 1,
+        "date": {
+          "day": 17,
+          "month": 9,
+          "year": 2026
+        },
+        "time": "10:00",
+        "name": "Алёна",
+        "phone": "+7 (999) 000-00-00",
+        "comment": "Учебный прогон QA"
+      },
+      "expected": "200/201",
+      "actualStatus": 200,
+      "response": {
+        "ok": true
+      },
+      "status": "PASS"
+    }
+  ]
+}
